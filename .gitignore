@@ -1,0 +1,27 @@
+# Python environments and generated files
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/node_modules/
+**/.vscode/
+
+# Local data and model artifacts
+Sentinel/Telco-Customer-Churn-Dataset.csv
+Sentinel/churn_model.pkl
+Sentinel/scaler.pkl
+Sentinel/Churn-a.ipynb
+Relocity/relo_archive.sqlite3
+*.sqlite3
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

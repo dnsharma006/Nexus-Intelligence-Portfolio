@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0d">
+    <meta name="description" content="LDP credit risk intelligence — understand risk, see beyond the numbers.">
+    <title>LDP — See Risk Differently</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="LDP home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">ldp<span>.</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav">
+          <a class="nav-link is-active" href="#overview" aria-label="Overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="#borrowers" aria-label="Borrowers">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.7M17.3 14.2a5.8 5.8 0 0 1 3.9 5.5"/></svg>
+            <span>Borrowers</span>
+            <span class="nav-count">2,486</span>
+          </a>
+          <a class="nav-link" href="#intelligence" aria-label="Risk intelligence">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+            <span>Risk intelligence</span>
+          </a>
+          <a class="nav-link" href="#evaluation" aria-label="Model evaluation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 16V10m5 6V5m5 11v-4"/></svg>
+            <span>Model evaluation</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-orb" aria-hidden="true"></span>
+            <div>
+              <strong>Built for better questions.</strong>
+              <span>Understand the why behind risk.</span>
+            </div>
+          </div>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true">AR</div>
+            <div class="profile-copy"><strong>Alex Rivera</strong><span>Risk analyst</span></div>
+            <button class="icon-button profile-menu" type="button" aria-label="Account options, coming later" title="Account options coming later" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Portfolio</strong></div>
+          <div class="topbar-right">
+            <span class="demo-badge"><span></span> DEMO DATA</span>
+            <span class="topbar-date" id="today-date">—</span>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications, coming later" title="Notifications coming later" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+              <i aria-hidden="true"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="intro-section" id="overview">
+            <div class="intro-copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span> CREDIT RISK / PORTFOLIO</p>
+              <h1>See risk<br><span>differently.</span></h1>
+              <p class="intro-description">A clearer view of your lending portfolio.<br class="desktop-break"> Less noise. More understanding.</p>
+            </div>
+            <div class="intro-aside">
+              <div class="date-caption">PORTFOLIO SNAPSHOT <span class="snapshot-dot"></span></div>
+              <p>Illustrative view of<br><strong>2,486 active loans</strong></p>
+              <a class="text-link" href="#borrowers">Explore borrowers <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="intro-decoration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Portfolio summary">
+            <article class="metric-card metric-primary">
+              <div class="metric-heading"><span>Portfolio exposure</span><span class="metric-icon">↗</span></div>
+              <div class="metric-value">$48.2<span class="metric-unit">M</span></div>
+              <div class="metric-foot"><span class="metric-indicator neutral"></span>Across 2,486 demo loans</div>
+              <div class="metric-spark spark-one" aria-hidden="true"><svg viewBox="0 0 180 38" preserveAspectRatio="none"><path d="M0 30 C18 26 21 29 36 22 S57 26 71 16 93 23 107 12 128 19 140 9 162 15 180 3"/></svg></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading"><span>Estimated default rate</span><span class="metric-icon metric-icon-muted">⌁</span></div>
+              <div class="metric-value">4.8<span class="metric-unit">%</span></div>
+              <div class="metric-foot"><span class="metric-indicator green"></span>Illustrative portfolio estimate</div>
+              <div class="metric-spark spark-two" aria-hidden="true"><svg viewBox="0 0 180 38" preserveAspectRatio="none"><path d="M0 8 C18 12 20 9 37 15 S57 12 71 22 95 18 109 26 131 21 144 28 163 24 180 34"/></svg></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading"><span>High-risk profiles</span><span class="metric-icon metric-icon-muted">⌖</span></div>
+              <div class="metric-value">74<span class="metric-unit metric-unit-label"> borrowers</span></div>
+              <div class="metric-foot"><span class="metric-indicator amber"></span>Demo segment · 3% of portfolio</div>
+              <div class="metric-bar" aria-hidden="true"><span></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading"><span>Average loan size</span><span class="metric-icon metric-icon-muted">↗</span></div>
+              <div class="metric-value">$19,400</div>
+              <div class="metric-foot"><span class="metric-indicator blue"></span>Illustrative portfolio average</div>
+              <div class="metric-micro-label">ACROSS ALL DEMO SEGMENTS</div>
+            </article>
+          </section>
+
+          <section class="visual-grid" aria-label="Portfolio risk analysis">
+            <article class="panel trend-panel" id="intelligence">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">PORTFOLIO PULSE</p>
+                  <h2>Risk over time</h2>
+                </div>
+                <span class="illustrative-tag">ILLUSTRATIVE</span>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot blue-dot"></i>Estimated default rate</span><span class="legend-period">LAST 6 MONTHS <span aria-hidden="true">⌄</span></span></div>
+              <div class="chart-wrap">
+                <div class="chart-y-labels" aria-hidden="true"><span>6%</span><span>4%</span><span>2%</span><span>0%</span></div>
+                <svg class="trend-chart" viewBox="0 0 680 190" preserveAspectRatio="none" role="img" aria-label="Illustrative trend of estimated default rate from 3.2 to 4.8 percent over six months">
+                  <defs>
+                    <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#7a8cff" stop-opacity=".2"/><stop offset="100%" stop-color="#7a8cff" stop-opacity="0"/></linearGradient>
+                  </defs>
+                  <path class="chart-grid-line" d="M0 18H680M0 67H680M0 116H680M0 165H680"/>
+                  <path class="chart-area" d="M0 122 C47 115 56 105 91 110 S141 125 181 104 S228 90 272 95 S318 100 362 76 S410 80 453 67 S500 78 544 54 S592 63 635 41 S660 45 680 33 L680 165 L0 165Z"/>
+                  <path class="chart-line" d="M0 122 C47 115 56 105 91 110 S141 125 181 104 S228 90 272 95 S318 100 362 76 S410 80 453 67 S500 78 544 54 S592 63 635 41 S660 45 680 33"/>
+                  <circle class="chart-point" cx="680" cy="33" r="5"/>
+                </svg>
+                <div class="chart-x-labels" aria-hidden="true"><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span></div>
+              </div>
+              <p class="chart-disclaimer">Example values only — no connected model or live portfolio data.</p>
+            </article>
+
+            <article class="panel distribution-panel">
+              <div class="panel-header">
+                <div><p class="section-kicker">BORROWER MIX</p><h2>Risk distribution</h2></div>
+                <button class="icon-button panel-menu" type="button" aria-label="Risk distribution options, coming later" title="Options coming later" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+                </button>
+              </div>
+              <div class="donut-area">
+                <div class="donut" role="img" aria-label="Illustrative borrower mix: 69 percent low, 28 percent moderate, 3 percent high">
+                  <div class="donut-center"><strong>2,486</strong><span>borrowers</span></div>
+                </div>
+                <div class="risk-legend">
+                  <div class="risk-row"><span class="risk-label"><i class="risk-swatch low"></i>Low</span><strong>69%</strong></div>
+                  <div class="risk-row"><span class="risk-label"><i class="risk-swatch moderate"></i>Moderate</span><strong>28%</strong></div>
+                  <div class="risk-row"><span class="risk-label"><i class="risk-swatch high"></i>High</span><strong>3%</strong></div>
+                </div>
+              </div>
+              <div class="distribution-foot"><span class="mini-check">✓</span> Sample segmentation · for display only</div>
+            </article>
+          </section>
+
+          <section class="borrowers-section" id="borrowers">
+            <div class="section-title-row">
+              <div>
+                <p class="section-kicker">INDIVIDUAL RISK PROFILES</p>
+                <h2>Borrowers <span class="heading-count">08</span></h2>
+              </div>
+              <button class="outline-button" type="button" id="view-all-button">View all borrowers <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="borrower-controls">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <span class="visually-hidden">Search demo borrowers</span>
+                <input id="borrower-search" type="search" placeholder="Search borrower ID or segment…" autocomplete="off">
+                <kbd>/</kbd>
+              </label>
+              <div class="filter-group" role="group" aria-label="Filter borrowers by risk">
+                <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All <span>8</span></button>
+                <button class="filter-button" type="button" data-filter="low" aria-pressed="false">Low</button>
+                <button class="filter-button" type="button" data-filter="moderate" aria-pressed="false">Moderate</button>
+                <button class="filter-button" type="button" data-filter="high" aria-pressed="false">High</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="borrower-table">
+                <thead><tr><th scope="col">BORROWER</th><th scope="col">SEGMENT</th><th scope="col">LOAN AMOUNT</th><th scope="col">DEFAULT PROBABILITY</th><th scope="col">RISK BAND</th><th scope="col"><span class="visually-hidden">Open profile</span></th></tr></thead>
+                <tbody id="borrower-rows"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>No demo borrowers match this search.</div>
+            </div>
+            <p class="table-disclaimer">Synthetic sample profiles for interface demonstration. Not real people, model outputs, or lending recommendations.</p>
+          </section>
+
+          <section class="insight-section">
+            <div class="section-title-row">
+              <div><p class="section-kicker">LOOK CLOSER</p><h2>Risk intelligence</h2></div>
+              <span class="preview-label">PREVIEW</span>
+            </div>
+            <div class="insight-grid">
+              <article class="insight-card">
+                <div class="insight-number">01 <span>ILLUSTRATIVE QUESTION</span></div>
+                <h3>Where is risk concentrated?</h3>
+                <p>Compare borrower segments to explore how exposure may cluster across a portfolio.</p>
+                <span class="insight-arrow" aria-hidden="true">↗</span>
+              </article>
+              <article class="insight-card">
+                <div class="insight-number">02 <span>ILLUSTRATIVE QUESTION</span></div>
+                <h3>What drives the estimate?</h3>
+                <p>Feature-level explanations will be available when a validated model is connected.</p>
+                <span class="insight-arrow" aria-hidden="true">↗</span>
+              </article>
+              <article class="insight-card">
+                <div class="insight-number">03 <span>ILLUSTRATIVE QUESTION</span></div>
+                <h3>How certain is the score?</h3>
+                <p>Calibration and threshold analysis belong alongside every risk estimate.</p>
+                <span class="insight-arrow" aria-hidden="true">↗</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="evaluation-section" id="evaluation">
+            <div class="evaluation-copy">
+              <p class="section-kicker">MODEL EVALUATION CENTER</p>
+              <h2>Trust is measured,<br><span>not assumed.</span></h2>
+              <p>Evaluation metrics, ROC curves, calibration, and threshold trade-offs will appear here once the model and validation data are connected.</p>
+            </div>
+            <div class="evaluation-status">
+              <span class="status-orbit" aria-hidden="true"><i></i></span>
+              <span class="status-label">MODEL NOT CONNECTED</span>
+              <span class="status-description">Evaluation unavailable in this UI prototype.</span>
+            </div>
+          </section>
+
+          <footer class="footer">
+            <a class="footer-brand" href="#overview">LDP<span>.</span></a>
+            <span>See Risk Differently.</span>
+            <span class="footer-right">A decision-support concept · Not a lending decision system</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

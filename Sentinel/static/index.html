@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <title>Sentinel — Retention intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Primary">
+    <a class="brand" href="#overview" aria-label="Sentinel overview">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy"><strong>SENTINEL</strong><small>RETENTION INTELLIGENCE</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="overview" aria-label="Overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Overview</span></button>
+      <button class="nav-item" data-view="customers" aria-label="Customers"><span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">Customers</span><b id="navRiskCount">—</b></button>
+      <button class="nav-item" data-view="interventions" aria-label="Interventions"><span class="nav-icon" aria-hidden="true">✳</span><span class="nav-label">Interventions</span></button>
+      <button class="nav-item" data-view="models" aria-label="Model center"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">Model center</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="status-dot" id="systemDot" aria-hidden="true"></span>
+      <div><strong id="systemStatus">Checking connection</strong><small id="systemDetail">Local data service</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="breadcrumbs"><span>SENTINEL</span><span class="crumb-separator">/</span><span id="crumbCurrent">Overview</span></div>
+      <div class="top-actions">
+        <span class="top-status"><i aria-hidden="true"></i><span id="topStatus">Connecting</span></span>
+        <span class="top-avatar" aria-label="Sentinel workspace">S</span>
+      </div>
+    </header>
+
+    <section id="overviewView" class="view active" aria-labelledby="pageTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CUSTOMER RETENTION / PORTFOLIO</p>
+          <h1 id="pageTitle">See risk sooner.<br><em>Act with intention.</em></h1>
+          <p class="hero-description">A clear view of churn signals across the Telco customer portfolio, so your team can focus its attention where it matters.</p>
+          <div class="hero-meta"><span class="live-pulse" aria-hidden="true"></span><span id="dataSourceLabel">Connecting to portfolio data</span><span class="meta-divider">·</span><span>Risk scores are model estimates</span></div>
+        </div>
+        <div class="hero-aside">
+          <span class="aside-index">01 / PORTFOLIO SNAPSHOT</span>
+          <p>Understand the shape of risk, explore individual profiles, and review possible retention plays.</p>
+          <button class="quiet-link" data-view-link="customers">Explore customers <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">AT A GLANCE</p><h2>Portfolio snapshot</h2></div>
+        <p class="section-note">Live calculations from the connected customer dataset</p>
+      </div>
+      <div class="metric-grid">
+        <article class="metric">
+          <span class="metric-label">CUSTOMERS IN DATASET</span>
+          <div class="metric-value" id="totalCustomers">—</div>
+          <p>Accounts in the current portfolio</p>
+        </article>
+        <article class="metric metric-alert">
+          <span class="metric-label">HIGH RISK</span>
+          <div class="metric-value" id="highRisk">—</div>
+          <p><span id="highRiskShare">—</span> of scored accounts · estimated</p>
+        </article>
+        <article class="metric">
+          <span class="metric-label">MONTHLY REVENUE AT RISK</span>
+          <div class="metric-value" id="atRiskExposure">—</div>
+          <p>Monthly charges for high + medium risk</p>
+        </article>
+        <article class="metric">
+          <span class="metric-label">AVERAGE RISK SCORE</span>
+          <div class="metric-value" id="avgRisk">—</div>
+          <div class="metric-progress" role="progressbar" aria-label="Average predicted churn probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="riskProgress"></span></div>
+        </article>
+      </div>
+
+      <div class="visual-grid">
+        <article class="section-block tenure-block">
+          <div class="block-heading">
+            <div><p class="eyebrow">OBSERVED CHURN</p><h2>Churn across tenure</h2></div>
+            <span class="chart-caption">Historical dataset · %</span>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-y-labels" aria-hidden="true"><span>60</span><span>40</span><span>20</span><span>0</span></div>
+            <div class="bar-chart" id="tenureChart" role="img" aria-label="Historical churn rate by customer tenure"></div>
+          </div>
+          <p class="footnote">Observed churn by tenure band. This is historical data, not a forward forecast.</p>
+        </article>
+        <article class="section-block distribution-block">
+          <div class="block-heading">
+            <div><p class="eyebrow">MODEL OUTPUT</p><h2>Risk distribution</h2></div>
+            <span class="chart-caption">Predicted tier</span>
+          </div>
+          <div class="risk-layout">
+            <div class="donut" id="riskDonut" role="img" aria-label="Predicted customer risk distribution">
+              <div><strong id="donutTotal">—</strong><span>accounts</span></div>
+            </div>
+            <div class="risk-legend" id="riskLegend"></div>
+          </div>
+          <p class="footnote">Risk tiers are estimates based on the currently loaded model.</p>
+        </article>
+      </div>
+
+      <div class="lower-grid">
+        <article class="section-block priority-block">
+          <div class="block-heading">
+            <div><p class="eyebrow">START HERE</p><h2>Highest predicted risk</h2></div>
+            <button class="quiet-link" data-view-link="customers">All customers <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="table-scroll">
+            <div class="customer-table" id="priorityTable"></div>
+          </div>
+        </article>
+        <article class="section-block signals-block">
+          <div class="block-heading">
+            <div><p class="eyebrow">CONTEXT</p><h2>Risk signals</h2></div>
+          </div>
+          <p class="illustrative-note">Illustrative signal weights · not individual explanations</p>
+          <div id="signalsList"></div>
+          <button class="quiet-link" data-view-link="models">Model details <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+      <p class="data-disclaimer"><strong>Data note</strong> Account IDs and model scores come from the connected Telco dataset. Customer names are not available. Intervention ideas and signal weights are illustrative; campaigns are not sent from this interface.</p>
+    </section>
+
+    <section id="customersView" class="view" aria-labelledby="customersTitle">
+      <div class="page-intro">
+        <p class="eyebrow">PORTFOLIO / EXPLORER</p>
+        <h1 id="customersTitle">Customer profiles</h1>
+        <p>Search and filter the portfolio by model-estimated churn risk. Select an account to see its profile and contributing factors.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="customerSearch" type="search" placeholder="Search account ID, contract or service" aria-label="Search customers"></label>
+        <div class="segmented" id="riskFilter" role="group" aria-label="Filter customers by risk">
+          <button class="active" data-risk="All" aria-pressed="true">All</button>
+          <button data-risk="High" aria-pressed="false">High</button>
+          <button data-risk="Medium" aria-pressed="false">Medium</button>
+          <button data-risk="Low" aria-pressed="false">Low</button>
+        </div>
+      </div>
+      <p class="result-summary" id="customerSummary" aria-live="polite">Loading customer records…</p>
+      <article class="section-block table-panel">
+        <div class="table-scroll">
+          <div class="customer-table full" id="customerTable"></div>
+        </div>
+        <div class="table-footer">
+          <span id="customerPageStatus" aria-live="polite">No accounts loaded</span>
+          <div class="pagination" aria-label="Customer table pages">
+            <button id="customerPrev" disabled>Previous</button>
+            <span id="customerPageIndicator" aria-live="polite">Page 1 of 1</span>
+            <button id="customerNext" disabled>Next</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="interventionsView" class="view" aria-labelledby="interventionsTitle">
+      <div class="page-intro">
+        <p class="eyebrow">RETENTION / PLAYBOOK</p>
+        <h1 id="interventionsTitle">Possible next steps</h1>
+        <p>Use these illustrative ideas as a starting point for human review. They are not personalized, scheduled, or sent by Sentinel.</p>
+      </div>
+      <div class="intervention-toolbar">
+        <span class="status-pill status-amber">Ideas only · no campaign connection</span>
+        <button class="secondary-btn" disabled aria-disabled="true" title="Campaign execution is not connected">Campaign actions unavailable</button>
+      </div>
+      <div class="intervention-grid" id="interventionGrid"></div>
+    </section>
+
+    <section id="modelsView" class="view" aria-labelledby="modelsTitle">
+      <div class="page-intro">
+        <p class="eyebrow">MODEL CENTER / EVALUATION</p>
+        <h1 id="modelsTitle">Model performance</h1>
+        <p>Review previously recorded comparisons, or run the available independent validation against a held-out dataset split.</p>
+      </div>
+      <article class="section-block model-panel">
+        <div class="block-heading model-heading">
+          <div><p class="eyebrow">RECORDED COMPARISON</p><h2>Classification metrics</h2></div>
+          <button class="secondary-btn" id="revalidateBtn">Run independent validation</button>
+        </div>
+        <div class="notice" id="modelNotice" role="status">Previously recorded metrics are historical results, not a live benchmark. Revalidate before publication.</div>
+        <div class="table-scroll"><div class="model-table" id="modelTable"></div></div>
+      </article>
+      <p class="data-disclaimer"><strong>Interpretation</strong> Metrics summarize model evaluation and do not guarantee an individual customer outcome. Validation retrains baseline models on a fixed 80/20 split.</p>
+    </section>
+  </main>
+
+  <aside class="detail-drawer" id="detailDrawer" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="drawerTitle" tabindex="-1">
+    <button class="drawer-close" id="drawerClose" aria-label="Close customer details">×</button>
+    <div id="drawerContent"></div>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

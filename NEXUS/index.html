@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0d" />
+    <meta name="description" content="NEXUS — Intelligence without boundaries." />
+    <title>NEXUS — Intelligence Workspace</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#workspace" aria-label="NEXUS workspace">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>NEXUS</span>
+      </a>
+
+      <nav class="nav-list">
+        <button class="nav-item is-active" type="button" data-view="workspace">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          <span>Workspace</span>
+        </button>
+        <button class="nav-item" type="button" data-view="dock">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2"/></svg>
+          <span>Dock</span>
+          <span class="nav-count" id="dock-count">7</span>
+        </button>
+        <button class="nav-item" type="button" data-view="intelligence">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+          <span>Intelligence</span>
+        </button>
+        <button class="nav-item" type="button" data-view="knowledge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21.5v-16Z"/></svg>
+          <span>Knowledge</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <span class="system-orb"></span>
+          <div>
+            <strong>System ready</strong>
+            <span id="system-status">All local services available</span>
+          </div>
+        </div>
+        <button class="profile" type="button" aria-label="Open profile">
+          <span class="avatar">AR</span>
+          <span class="profile-copy"><strong>Alex Rivera</strong><small>Personal workspace</small></span>
+          <span class="profile-more">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Personal</span><i>/</i><strong id="breadcrumb-title">Workspace</strong></div>
+        <div class="topbar-actions">
+          <button class="status-pill" type="button" aria-label="View system status"><i></i><span>LIVE</span></button>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <b></b>
+          </button>
+          <button class="icon-button" type="button" aria-label="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6v-2.6h.4A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1H21V14h-.2a1.7 1.7 0 0 0-1.4 1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="nexus-field workspace-view" id="workspace" data-workspace-view>
+          <div class="field-heading">
+            <p>PERSONAL FIELD <span>/</span> 001</p>
+            <button type="button" data-view="dock">Manage connections <span>↗</span></button>
+          </div>
+
+          <div class="field-stage">
+            <div class="field-grid" aria-hidden="true"></div>
+
+            <button class="field-node node-sentinel" type="button" data-system="Sentinel">
+              <span class="node-index">01</span>
+              <span class="node-glyph">S</span>
+              <strong>SENTINEL</strong>
+              <small>Risk</small>
+            </button>
+            <button class="field-node node-relocity" type="button" data-system="RELOCITY">
+              <span class="node-index">02</span>
+              <span class="node-glyph">R</span>
+              <strong>RELOCITY</strong>
+              <small>Knowledge</small>
+            </button>
+            <button class="field-node node-ldp" type="button" data-system="LDP">
+              <span class="node-index">03</span>
+              <span class="node-glyph">L</span>
+              <strong>LDP</strong>
+              <small>Credit</small>
+            </button>
+            <button class="field-node node-model" type="button" data-system="OpenAI">
+              <span class="node-index">04</span>
+              <span class="node-glyph">G</span>
+              <strong>GPT</strong>
+              <small>Reasoning</small>
+            </button>
+
+            <div class="nexus-core" aria-label="NEXUS orchestration core">
+              <span class="core-orbit orbit-a"></span>
+              <span class="core-orbit orbit-b"></span>
+              <span class="core-pulse"></span>
+              <strong>N</strong>
+            </div>
+
+            <div class="field-copy">
+              <p class="field-kicker">INTELLIGENCE FIELD</p>
+              <h1>Ask once.<br><span>Move through everything.</span></h1>
+            </div>
+
+            <div class="field-prompt">
+              <span class="prompt-symbol">⌁</span>
+              <input id="field-prompt-input" type="text" placeholder="What do you want to understand?" aria-label="Ask NEXUS">
+              <button type="button" id="field-send" aria-label="Send prompt">→</button>
+            </div>
+          </div>
+
+          <div class="field-footer">
+            <button type="button" data-prompt="Analyze customer risk"><span>01</span> Analyze customer risk</button>
+            <button type="button" data-prompt="Compare model responses"><span>02</span> Compare models</button>
+            <button type="button" data-prompt="Understand a document"><span>03</span> Understand a document</button>
+            <button type="button" data-view="intelligence"><span>+</span> New thought</button>
+          </div>
+        </section>
+
+        <section class="dock-section" id="dock" hidden>
+          <div class="section-heading dock-heading">
+            <div><p class="section-kicker">NEXUS DOCK</p><h2>Bring your intelligence together.</h2></div>
+            <div class="dock-tabs" role="tablist" aria-label="Integration category">
+              <button class="dock-tab is-active" type="button" data-filter="all">All <span>7</span></button>
+              <button class="dock-tab" type="button" data-filter="provider">AI providers <span>4</span></button>
+              <button class="dock-tab" type="button" data-filter="application">Applications <span>3</span></button>
+            </div>
+          </div>
+          <div class="dock-grid" id="dock-grid">
+            <article class="integration-card" data-type="provider" data-name="OpenAI" data-integration="openai">
+              <div class="integration-top"><span class="provider-mark openai">◎</span><span class="connection-badge"><i></i>Connected</span></div>
+              <h3>OpenAI</h3><p>GPT models for reasoning, writing, and code.</p>
+              <div class="integration-meta"><span><small>MODEL</small>GPT-4.1</span><span><small>STATUS</small>Healthy</span></div>
+              <button class="integration-action" type="button">Configure <span>→</span></button>
+            </article>
+            <article class="integration-card" data-type="provider" data-name="Anthropic" data-integration="anthropic">
+              <div class="integration-top"><span class="provider-mark anthropic">A</span><span class="connection-badge disconnected"><i></i>Available</span></div>
+              <h3>Anthropic</h3><p>Claude models for analysis and careful synthesis.</p>
+              <div class="integration-meta"><span><small>ACCESS</small>API key</span><span><small>STATUS</small>Standby</span></div>
+              <button class="integration-action connect-action" type="button">Connect <span>+</span></button>
+            </article>
+            <article class="integration-card" data-type="provider" data-name="Gemini" data-integration="gemini">
+              <div class="integration-top"><span class="provider-mark gemini">G</span><span class="connection-badge disconnected"><i></i>Available</span></div>
+              <h3>Google Gemini</h3><p>Multimodal models for broad information tasks.</p>
+              <div class="integration-meta"><span><small>ACCESS</small>API key</span><span><small>STATUS</small>Standby</span></div>
+              <button class="integration-action connect-action" type="button">Connect <span>+</span></button>
+            </article>
+            <article class="integration-card" data-type="provider" data-name="Ollama" data-integration="ollama">
+              <div class="integration-top"><span class="provider-mark ollama">∞</span><span class="connection-badge disconnected"><i></i>Local</span></div>
+              <h3>Ollama</h3><p>Private local models through your own machine.</p>
+              <div class="integration-meta"><span><small>HOST</small>localhost</span><span><small>STATUS</small>Detected</span></div>
+              <button class="integration-action" type="button">Configure <span>→</span></button>
+            </article>
+            <article class="integration-card" data-type="application" data-name="SENTINEL" data-integration="sentinel">
+              <div class="integration-top"><span class="provider-mark sentinel">S</span><span class="connection-badge"><i></i>Connected</span></div>
+              <h3>SENTINEL</h3><p>Customer churn prediction and risk intelligence.</p>
+              <div class="integration-meta"><span><small>CAPABILITIES</small>4</span><span><small>STATUS</small>Healthy</span></div>
+              <button class="integration-action" type="button">Open module <span>↗</span></button>
+            </article>
+            <article class="integration-card" data-type="application" data-name="RELOCITY" data-integration="relocity">
+              <div class="integration-top"><span class="provider-mark relocity">R</span><span class="connection-badge"><i></i>Connected</span></div>
+              <h3>RELOCITY</h3><p>Reading, document processing, and knowledge access.</p>
+              <div class="integration-meta"><span><small>CAPABILITIES</small>6</span><span><small>STATUS</small>Healthy</span></div>
+              <button class="integration-action" type="button">Open module <span>↗</span></button>
+            </article>
+            <article class="integration-card" data-type="application" data-name="LDP" data-integration="ldp">
+              <div class="integration-top"><span class="provider-mark ldp">L</span><span class="connection-badge"><i></i>Connected</span></div>
+              <h3>LDP</h3><p>Loan default prediction and financial risk analysis.</p>
+              <div class="integration-meta"><span><small>CAPABILITIES</small>5</span><span><small>STATUS</small>Healthy</span></div>
+              <button class="integration-action" type="button">Open module <span>↗</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="intelligence-section" id="intelligence" hidden>
+          <div class="section-heading">
+            <div><p class="section-kicker">INTELLIGENCE</p><h2>Ask across systems.</h2></div>
+            <span class="model-count">3 models available</span>
+          </div>
+          <div class="prompt-shell">
+            <textarea id="prompt-input" rows="4" placeholder="Ask NEXUS to analyze, compare, retrieve, or explain…"></textarea>
+            <div class="prompt-footer">
+              <div class="prompt-options">
+                <button type="button" class="prompt-option"><span>◎</span> GPT-4.1</button>
+                <button type="button" class="prompt-option"><span>+</span> Add context</button>
+              </div>
+              <button type="button" class="send-button" id="send-prompt" aria-label="Send prompt">↑</button>
+            </div>
+          </div>
+          <div class="empty-intelligence" id="intelligence-empty">
+            <div class="empty-orb"><span>N</span></div>
+            <h3>Ready when you are.</h3>
+            <p>Choose a connected system, add context, and preserve a clear view of what each source contributed.</p>
+          </div>
+          <article class="intelligence-result" id="intelligence-result" hidden>
+            <div class="intelligence-result-head">
+              <div><p class="section-kicker">NATIVE RESPONSE</p><h3 id="intelligence-response-title"></h3></div>
+              <span class="connection-badge" id="intelligence-confidence"></span>
+            </div>
+            <div class="intelligence-route" id="intelligence-route"></div>
+            <div class="intelligence-evidence" id="intelligence-evidence"></div>
+          </article>
+        </section>
+
+        <section class="knowledge-section" id="knowledge" hidden>
+          <div class="section-heading">
+            <div><p class="section-kicker">SHARED KNOWLEDGE</p><h2>Your information, with clear boundaries.</h2></div>
+            <button class="primary-button" type="button">Import document <span>+</span></button>
+          </div>
+          <div class="knowledge-empty">
+            <span class="knowledge-glyph">▱</span>
+            <h3>No documents in this workspace</h3>
+            <p>Import documents and choose exactly which integrations may access them.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
