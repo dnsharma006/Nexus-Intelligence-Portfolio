@@ -43,7 +43,11 @@ This gallery is organized around real project interfaces and executable behavior
 - **Reading engine:** imported/pasted text, word pacing, playback, and position save.
 - **Spec-Lite:** focused reading and comprehension support.
 - **Archive:** collections, search, saved passages, notes, and imported files.
-- **Capture status:** pending. RELOCITY is a native desktop UI, not a web page; its window was not open during capture.
+- **Capture:** 90-second native desktop walkthrough.
+
+![RELOCITY reading engine](assets/relocity-overview.png)
+
+[Watch the 90-second RELOCITY walkthrough](assets/relocity-walkthrough.mp4).
 
 ## LDP — financial risk interface
 
@@ -70,5 +74,5 @@ The current LDP frontend is illustrative and is not connected to a validated cre
 |---|---|---|
 | NEXUS | 3 | [14 seconds](assets/nexus-walkthrough.webm) |
 | SENTINEL | 3 | [13 seconds](assets/sentinel-walkthrough.webm) |
-| RELOCITY | Pending | Pending |
+| RELOCITY | [Reading engine](assets/relocity-overview.png) | [90 seconds](assets/relocity-walkthrough.mp4) |
 | LDP | 4 | [21 seconds](assets/ldp-walkthrough.webm) |
