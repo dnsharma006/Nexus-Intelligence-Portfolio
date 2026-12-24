@@ -1,4 +1,4 @@
-# Intelligence Portfolio
+# Nexus Intelligence Portfolio
 
 An integrated portfolio of four independent applications: NEXUS, SENTINEL, RELOCITY, and LDP.
 
