@@ -1,6 +1,6 @@
 # Demonstration gallery
 
-This gallery is organized around real project interfaces and executable behavior. Add captured artifacts under `docs/demos/assets/` and link them in the project sections below. Do not use real customer records, credentials, or personal archive contents in captures.
+This gallery is organized around real project interfaces and executable behavior. Captured media is stored under `docs/demos/assets/`. Do not use real customer records, credentials, or personal archive contents in captures.
 
 ## NEXUS — orchestration workspace
 
